@@ -107,7 +107,7 @@ body{
     .nameBox{
         transform: none;
         height: 100%;
-        width: calc(100% - 10rem);
+        width: calc(100% - 7rem);
         border-radius: 1.12rem 0px 0px 1.12rem;
         padding: 1rem;
 

@@ -1,124 +1,114 @@
 function indexOf(array, element) {
-    let _counter = 0;
-    for (const e of array) {
-        if (e == element)
-            return _counter;
-        _counter++;
-    }
-    return -1;
+	let _counter = 0;
+	for (const e of array) {
+		if (e == element)
+			return _counter;
+		_counter++;
+	}
+	return -1;
 }
 
 function NEW(type, params) {
-    const element = document.createElement(type);
-    element.id = params?.id ?? "";
-    element.classList = params?.class ?? "";
-    if (params?.text != undefined)
-        element.appendChild(TEXT(params.text));
-    return element;
+	const element = document.createElement(type);
+	element.id = params?.id ?? "";
+	element.classList = params?.class ?? "";
+	if (params?.text != undefined)
+		element.appendChild(TEXT(params.text));
+	return element;
 }
 
 function TEXT(string) {
-    return document.createTextNode(string);
+	return document.createTextNode(string);
 }
-
-
-
-
-
-
 
 
 let dataList;
 function Save() {
-    localStorage.setItem("save", JSON.stringify(dataList));
+	localStorage.setItem("save", JSON.stringify(dataList));
 }
 
 function Load() {
-    dataList = JSON.parse(localStorage.getItem("save") ?? "[]");
+	dataList = JSON.parse(localStorage.getItem("save") ?? "[]");
 }
 
-function removeItem(itemE, itemD, groupE, groupD) {
-    itemE.remove();
-    groupD.items.splice(indexOf(groupD.items, itemD), 1);
-    if (groupD.items.length == 0) {
-        dataList.splice(indexOf(dataList, groupD), 1);
-        groupE.remove();
-    }
-    Save();
+function removeItem(obj) {
+	
+	dataList.forEach(g=>{
+		if (g.group == obj._group){
+			g.items.splice(indexOf(obj._parent._element.childNodes , obj._element)-1, 1);
+		}
+		if (g.items.length == 0) {
+			dataList.splice(indexOf(dataList, g), 1);
+			obj._parent._element.remove()
+		}
+	})
+	
+	
+	obj._element.remove()
+
+	Save()
 }
 
 function newItem(name, extra, amount, bought = false) {
-    const id = name.substring(0, 5) + Math.round(Math.random() * 10000);
-    return { id: id, name: name, extra: extra, amount: amount, bought: bought };
+	const id = name.substring(0, 5) + Math.round(Math.random() * 10000);
+	return { id: id, name: name, extra: extra, amount: amount, bought: bought };
 }
 
 const elementList = document.getElementById("list") ?? NEW("div");
 
+
+
 function Draw() {
-    Save();
-    elementList.innerHTML = "";
-
-    dataList.forEach(groupD => {
-        const groupE = NEW("ul", { class: "group" });
-
-        const title = NEW("div", { class: "title", text: groupD.group });
-
-        title.addEventListener("click", () => {
-            groupE.classList.toggle("closed");
-        });
-
-        groupE.appendChild(title);
-
-        groupD.items.forEach(itemD => {
-
-            const itemE = NEW("li", { class: "element" + (itemD.bought ? " bought" : "") });
-
-            itemE.addEventListener("click", () => {
-                itemE.classList.toggle("bought");
-                itemD.bought = !itemD.bought
-                Save();
-            });
-
-            const amount = NEW("span", { class: "amount", text: `${itemD.amount}` });
-            itemE.appendChild(amount);
-            const product = NEW("span", { class: "name", text: `${itemD.name}` });
-            itemE.appendChild(product);
-            const extra = NEW("span", { class: "extra", text: (itemD.extra == "" ? "" : `(${itemD.extra})`) });
-            itemE.appendChild(extra);
-            const del = NEW("div", { class: "delete", text: "🗑️" });
-            itemE.appendChild(del);
-
-            del.addEventListener("click", () => {
-                removeItem(itemE, itemD, groupE, groupD);
-            });
-
-            groupE.appendChild(itemE);
-
-        });
-
-        elementList.appendChild(groupE);
-
-    });
+	Save();
+	elementList.innerHTML = "";
+	console.log(dataList);
+	
+	dataList.forEach(groupD => {
+		const groupE = _fromObj(_parse(`
+				ul / class:group />
+					div / class: title / #click : ()=>{this._element.parentElement.classList.toggle("closed")} />
+						"${groupD.group}/>
+					<
+					${groupD.items.map((itemD,i)=>{
+						return `
+							li / class: element / _group : ${groupD.group} / _index : ${i} / _bought : ${itemD.bought} / #click : () => {this._element.classList.toggle("bought"); this._bought = !this._bought;} />
+								span / class: amount/> 
+									"${itemD.amount}/>
+								<
+								span / class: name/>
+									"${itemD.name}/>
+								<
+								span / class: extra/>
+									"${itemD.extra}/>
+								<
+								div / class: delete / #click : () => { removeItem(this._parent) } /> "🗑️/> <
+							<
+					`}).join("")}
+				<
+			`))
+		
+		elementList.appendChild(groupE);
+	});
 }
 
-const addBtn = document.getElementById("addBtn");
-const amountI = document.getElementById("amount");
-const nameI = document.getElementById("name");
-const extraI = document.getElementById("extra");
-const groupI = document.getElementById("group");
+const addBtn = _id("addBtn");
+const amountI = _id("amount");
+const nameI = _id("name");
+const extraI = _id("extra");
+const groupI = _id("group");
 
 addBtn.onclick = () => {
-    const obj = newItem(nameI.value, extraI.value, Number(amountI.value));
-    let a = false;
-    for (const group of dataList) {
-        if (group.group == groupI.value) {
-            group.items.push(obj);
-            Draw();
-            return;
-        }
-    }
-    dataList.push({ group: groupI.value, items: [obj] });
-    Draw();
+	const obj = newItem(nameI.value, extraI.value, Number(amountI.value));
+	let a = false;
+	for (const group of dataList) {
+		if (group.group == groupI.value) {
+			group.items.push(obj);
+			Draw();
+			return;
+		}
+	}
+	dataList.push({ group: groupI.value, items: [obj] });
+	Draw();
 };
 Load();
 Draw();

@@ -43,7 +43,7 @@ body{
     padding-bottom: 18px;
     margin: .2rem;
     font-weight: bold;
-    border: 2px #494d7e solid;
+    border: 2px var(--color3) solid;
     color: var(--groupColor);
     background-color: var(--color3);
 
@@ -73,6 +73,7 @@ body{
 }
 .element:nth-child(2n){
     background-color: var(--color2);
+    color: var(--color2);
 }
 
 span{
@@ -97,12 +98,18 @@ span{
 }
 
 .amount{
-    color: var(--amountColor);
+    color: var(--color2);
     text-align: center;
 
     
     box-sizing: border-box;
 }
+
+.element:nth-child(2n) .amount{
+    color: var(--amountColor);
+
+}
+
 
 .name{
     color: var(--nameColor);
@@ -148,6 +155,12 @@ span{
     text-decoration:line-through;
     color: var(--boughtColor);
     display: flex;
+}
+
+
+.bought .amount{
+    color: var(--boughtColor) !important; 
+
 }
 
 .bought .delete{
