@@ -1,3 +1,29 @@
+/*
+function _new(type, params, events) {
+	const element = document.createElement(type);
+	if (params?.id) element.id = params.id;
+	if (params?.class) element.classList = params.class;
+	if (params?.value) element.value = params.value;
+	if (params?.type) element.type = params.type;
+	if (params?.for) element.for = params.for;
+	if (params?.text) element.appendChild(_text(params.text));
+
+	if (params?.children) {
+		params.children.forEach(child => {
+			_add(element, child)
+		});
+	}
+
+	if (events) {
+		events.forEach(e => {
+			element.addEventListener(e.type, e.event)
+		})
+	}
+
+	return element;
+}*/
+
+
 //Returns index of element from array
 function indexOf(array, element) {
 	let _counter = 0;
@@ -35,13 +61,15 @@ function _id(id){
 	return document.getElementById(id)
 }
 
-/* Creates DOM elements from custom objects
+/* Creates DOM elements from objects
 
 _fromObj({
-	name : "button",
+	_name : "button",
 	id : "submitBtn",
-	children : [{ name : "textnode", text: "Click to Submit!" }],
-	events : [{ click : ()=>{console.log("button clicked")} }],
+	_counter : 0,
+
+	_children : [{ name : "textnode", text: "Click to Submit!" }],
+	_events : [{ click : ()=>{console.log("button clicked " + _counter + " times ") }],
 })
 
 */
@@ -71,30 +99,6 @@ function _fromObj(obj) {
 	obj._element = element;
 	return element;
 }
-/*
-function _new(type, params, events) {
-	const element = document.createElement(type);
-	if (params?.id) element.id = params.id;
-	if (params?.class) element.classList = params.class;
-	if (params?.value) element.value = params.value;
-	if (params?.type) element.type = params.type;
-	if (params?.for) element.for = params.for;
-	if (params?.text) element.appendChild(_text(params.text));
-
-	if (params?.children) {
-		params.children.forEach(child => {
-			_add(element, child)
-		});
-	}
-
-	if (events) {
-		events.forEach(e => {
-			element.addEventListener(e.type, e.event)
-		})
-	}
-
-	return element;
-}*/
 
 function _add(parent, child) {
 	parent.appendChild(child)
@@ -111,10 +115,10 @@ const _propertySeperator = "/"
 const _propertyKeySeperator = ":"
 const _textNodeIndicator = `"`
 const _eventIndicator = "#"
-/* Creates DOM elements from custom format: 
+/* Creates objects from string: 
 _parse(`
 
-	elementName / property : value / #eventType : event /> 
+	elementName / property : value / _objProperty : value / #eventType : event /> 
 		"text />
 	<
 
@@ -123,7 +127,7 @@ _parse(`
 
 _parse(`
 
-	button / id : submitBtn / #click : ()=>{console.log("button clicked")} />
+	button / id : submitBtn / _counter = 0 / #click : ()=>{console.log("button clicked " + _counter + " times ")} />
 		"Click to Submit! />
 	<
 
