@@ -31,6 +31,18 @@ function Load() {
 	dataList = JSON.parse(localStorage.getItem("save") ?? "[]");
 }
 
+function toggleBought(obj){
+
+	dataList.forEach(g=>{
+		if (g.group == obj._group){
+			g.items[indexOf(obj._parent._element.childNodes , obj._element)-1].bought = !g.items[indexOf(obj._parent._element.childNodes , obj._element)-1].bought
+		}
+	})
+	obj._element.classList.toggle("bought")
+
+	Save()
+}
+
 function removeItem(obj) {
 	
 	dataList.forEach(g=>{
@@ -42,8 +54,6 @@ function removeItem(obj) {
 			obj._parent._element.remove()
 		}
 	})
-	
-	
 	obj._element.remove()
 
 	Save()
@@ -61,7 +71,6 @@ const elementList = document.getElementById("list") ?? NEW("div");
 function Draw() {
 	Save();
 	elementList.innerHTML = "";
-	console.log(dataList);
 	
 	dataList.forEach(groupD => {
 		const groupE = _fromObj(_parse(`
@@ -71,7 +80,7 @@ function Draw() {
 					<
 					${groupD.items.map((itemD,i)=>{
 						return `
-							li / class: element / _group : ${groupD.group} / _index : ${i} / _bought : ${itemD.bought} / #click : () => {this._element.classList.toggle("bought"); this._bought = !this._bought;} />
+							li / class: element ${itemD.bought ? "bought" : ""} / _group : ${groupD.group} / #click : () => { toggleBought(this) } />
 								span / class: amount/> 
 									"${itemD.amount}/>
 								<
