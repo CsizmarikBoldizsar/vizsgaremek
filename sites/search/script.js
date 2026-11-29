@@ -24,18 +24,18 @@ const base = _id("base")
 results.forEach(resultD => {
 
 
-	let resultE = _fromObj(_parse(`
+	let resultE = _parse(`
         div / class:result />
             div / class:nameBox />
                 span / class:title />
 					"${resultD.name} />
-				<
+				</
                 div / class:desc />
 					"${resultD.desc} />
-                <
-            <
-        <
-		`))
+                </
+            </
+        </
+		`)
 
 	resultE.style.backgroundImage = `url(${resultD.images[0]})`
 

@@ -24,11 +24,11 @@ function _new(type, params, events) {
 }*/
 
 
-//Returns index of element from array
-function indexOf(array, element) {
+//Returns index of item in array
+function _indexOf(item,array) {
 	let _counter = 0;
-	for (const e of array) {
-		if (e == element)
+	for (const i of array) {
+		if (i == item)
 			return _counter;
 		_counter++;
 	}
@@ -100,6 +100,19 @@ function _fromObj(obj) {
 	return element;
 }
 
+function _remove(item,array){
+	return array.splice(_indexOf(item,array),1)
+}
+
+function _count(match,string){
+	let counter = 0
+
+	for (let i = 0; i < string.length; i++) {
+		if (string.substring(i,i+match.length) == match) counter++
+	}
+	return counter
+}
+
 function _add(parent, child) {
 	parent.appendChild(child)
 }
@@ -110,31 +123,32 @@ function _text(string) {
 
 const _selfClosingElements = ["textnode", "input", "img"]
 const _elementSeperator = "/>"
-const _elementClosing = "<"
+const _elementClosing = "</"
 const _propertySeperator = "/"
 const _propertyKeySeperator = ":"
 const _textNodeIndicator = `"`
 const _eventIndicator = "#"
+const _parameterIndicator = "?"
 /* Creates objects from string: 
 _parse(`
 
-	elementName / property : value / _objProperty : value / #eventType : event /> 
+	elementName / property : value / _objProperty : value / ?param : paramId / #eventType : event /> 
 		"text />
 	<
 
-`)
+`,{paramId : param},reurnObject = bool)
 
 
 _parse(`
 
-	button / id : submitBtn / _counter = 0 / #click : ()=>{console.log("button clicked " + _counter + " times ")} />
+	button / id : submitBtn / _counter = 0 / ?_objectRef : A / #click : ()=>{console.log("button clicked " + this._counter + " times "); console.log(this._objRef)} />
 		"Click to Submit! />
 	<
 
-`)
+`,{A : object})
 
 */
-function _parse(string,props) {
+function _parse(string,params,returnObj = false) {
 	string = string.replace(/[\n\r\t]/gm, "");
 	let indent = 0;
 	let objects = []
@@ -142,71 +156,70 @@ function _parse(string,props) {
 
 
 	for (const line of string.split(_elementSeperator)) {
-		for (const c of line) {
-			if (c == _elementClosing) indent--
-		}
 
+		indent -= _count(_elementClosing,line)
 		let l = line.replaceAll(_elementClosing, "").trim()
 
-		if (l != "") {
-			let obj = {}
-			if (l[0] == (_textNodeIndicator)) {
-				obj = { _name: "textnode", _indent: indent, _element:null, _parent: null, _text: l.slice(1, l.length) }
-			}
-			else {
-				l.split(_propertySeperator).forEach((e, i) => {
-					if (i == 0) {
-						obj = { _name: e.trim(), _indent: indent, _element:null, _children: [], _parent: null, _events: [] }
-						
+		if (l=="") continue
+
+		let obj = {}
+		if (l[0] == (_textNodeIndicator)) {
+			obj = { _name: "textnode", _indent: indent, _element:null, _parent: null, _text: l.slice(1, l.length) } //TextNode
+		}
+		else {
+			l.split(_propertySeperator).forEach((e, i) => {
+				if (i == 0) {
+					obj = { _name: e.trim(), _indent: indent, _element:null, _children: [], _parent: null, _events: [] } //Element
+				}
+				else {
+					const sp = e.split(_propertyKeySeperator)
+					sp[0] = sp[0].trim()
+					sp[1] = sp[1].trim()
+
+					if (sp[0][0] == _eventIndicator){
+						obj._events.push({type:sp[0].replace(_eventIndicator,""),event:eval(sp[1].replaceAll("this","obj"))})
 					}
-					else {
-						const sp = e.split(_propertyKeySeperator)
-						sp[0] = sp[0].trim()
-						sp[1] = sp[1].trim()
-
-						if (sp[0][0] == _eventIndicator){
-							obj._events.push({type:sp[0].replace(_eventIndicator,""),event:eval(sp[1].replaceAll("this","obj"))})
-						}
-						else{
-							sp[0] = sp[0].replace("class","classList")
-							obj[sp[0].trim()] = sp[1].trim()
-						}
-					
+					else if (sp[0][0] == _parameterIndicator){
+						sp[0] = sp[0].replace(_parameterIndicator,"")
+						obj[sp[0]] = params[sp[1]]
 					}
-				})
+					else{
+						sp[0] = sp[0].replace("class","classList")
+						obj[sp[0]] = sp[1]
+					}
+				
+				}
+			})
+		}
+
+		objects.push(obj)
+
+		if (stack.Last() && stack.Last()._indent < obj._indent) {
+			stack.Last()._children.push(obj)
+			obj._parent = stack.Last()
+			stack.Add(obj)
+		}
+		else {
+
+			while (stack.Last() && stack.Last()._indent >= obj._indent) {
+				stack.Pop()
 			}
-
-			
-
-			objects.push(obj)
-
-
 			if (stack.Last() && stack.Last()._indent < obj._indent) {
 				stack.Last()._children.push(obj)
 				obj._parent = stack.Last()
-				stack.Add(obj)
 			}
-
-			else {
-
-				while (stack.Last() && stack.Last()._indent >= obj._indent) {
-					stack.Pop()
-				}
-				if (stack.Last() && stack.Last()._indent < obj._indent) {
-					stack.Last()._children.push(obj)
-					obj._parent = stack.Last()
-				}
-				
-				stack.Add(obj)
-			}
-
-
-			if (!_selfClosingElements.includes(obj._name)) indent++
+			
+			stack.Add(obj)
 		}
+
+
+		if (!_selfClosingElements.includes(obj._name)) indent++
+		
 	}
 
 
 	let base = stack.First()
-	//console.log(base)
-	return (base)
+	
+	if (returnObj) return (base)
+	 return _fromObj(base)
 }

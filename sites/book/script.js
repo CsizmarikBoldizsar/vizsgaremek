@@ -1,13 +1,13 @@
 
 
 
-const nums = [1,2,3,4,5,6]
+const nums = [{num:1},{num:2},{num:3},{num:4},{num:5}]
 
 
 
 
 
-
+let params = {}
 
 const obj = _parse(`
 
@@ -15,14 +15,13 @@ const obj = _parse(`
 
 		button / id : submitBtn / #click : ()=>{console.log(++this._counter)} / _counter:0 / class: idk />
 			"Click to Submit!/>
-		<
-		${nums.map(x=>{
-	return `p/> "${x}/> <`
-}).join("")}
-	<
+		</
 
-`)
+		${nums.map(x=>{ params[x.num] = x; return `p/ ?_object:${x.num} / #click :()=>{console.log(this._object)} /> "${x.num}/> </`}).join("")}
+	</
 
-_add(root,_fromObj(obj))	
+`,params)
+
+_add(root,obj)	
 
 console.log(obj);

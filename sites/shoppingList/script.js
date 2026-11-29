@@ -33,11 +33,7 @@ function Load() {
 
 function toggleBought(obj){
 
-	dataList.forEach(g=>{
-		if (g.group == obj._group){
-			g.items[indexOf(obj._parent._element.childNodes , obj._element)-1].bought = !g.items[indexOf(obj._parent._element.childNodes , obj._element)-1].bought
-		}
-	})
+	obj._data.bought = !obj._data.bought
 	obj._element.classList.toggle("bought")
 
 	Save()
@@ -45,17 +41,16 @@ function toggleBought(obj){
 
 function removeItem(obj) {
 	
-	dataList.forEach(g=>{
-		if (g.group == obj._group){
-			g.items.splice(indexOf(obj._parent._element.childNodes , obj._element)-1, 1);
-		}
-		if (g.items.length == 0) {
-			dataList.splice(indexOf(dataList, g), 1);
-			obj._parent._element.remove()
-		}
-	})
-	obj._element.remove()
+	const group = obj._group
+	const itemD = obj._data
 
+	_remove(itemD,group.items)
+	if (group.items.length == 0) {
+		_remove(group,dataList)
+		obj._parent._element.remove()
+	}
+	obj._element.remove()
+	
 	Save()
 }
 
@@ -73,31 +68,41 @@ function Draw() {
 	elementList.innerHTML = "";
 	
 	dataList.forEach(groupD => {
-		const groupE = _fromObj(_parse(`
+		let params = {}
+
+		const groupE = _parse(`
 				ul / class:group />
 					div / class: title / #click : ()=>{this._element.parentElement.classList.toggle("closed")} />
 						"${groupD.group}/>
-					<
+					</
 					${groupD.items.map((itemD,i)=>{
+						params[i] = itemD
+						params[groupD.group] = groupD
 						return `
-							li / class: element ${itemD.bought ? "bought" : ""} / _group : ${groupD.group} / #click : () => { toggleBought(this) } />
+							li / 
+								class: element ${itemD.bought ? "bought" : ""} / 
+								?_group : ${groupD.group} / 
+								#click : () => { toggleBought(this) } / 
+								?_data: ${i} 
+							/>
+
 								span / class: amount/> 
 									"${itemD.amount}/>
-								<
+								</
 								span / class: name/>
 									"${itemD.name}/>
-								<
+								</
 								span / class: extra/>
 									"${itemD.extra}/>
-								<
-								div / class: delete / #click : () => { removeItem(this._parent) } /> "🗑️/> <
-							<
+								</
+								div / class: delete / #click : () => { removeItem(this._parent) } /> "🗑️/> </
+							</
 					`}).join("")}
-				<
-			`))
+				</
+			`,params)
 		
 		elementList.appendChild(groupE);
-	});
+	})
 }
 
 const addBtn = _id("addBtn");
