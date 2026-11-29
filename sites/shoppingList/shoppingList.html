@@ -7,16 +7,25 @@
     <link rel="stylesheet" href="style.css">  
 </head>
 <body>
-    <div class="addContainet">
-        <input type="text" id="group"  placeholder="group" value="">
-        <input type="number" id="amount"  placeholder="amount" value="">
-        <input type="text" id="name"  placeholder="product" value="">
-        <input type="text" id="extra"  placeholder="extra info" value="">
-        <button id="addBtn">Add</button>
-    </div>
+    <nav class="addContainet">
+        <button id="openBtn">+</button>
+    </nav>
 
     <div id="list">
         
+    </div>
+
+    <div id="new" class="hidden">
+        <h1>New Item</h1>
+        
+        <div class="inputs">
+            <input type="text" id="group"  placeholder="group" value="">
+            <input type="number" id="amount"  placeholder="amount" value="">
+            <input type="text" id="name"  placeholder="product" value="">
+            <input type="text" id="extra"  placeholder="extra info" value="">
+            <button id="addBtn">Add</button>
+        </div>
+
     </div>
 
 

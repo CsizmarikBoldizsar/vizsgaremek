@@ -110,8 +110,19 @@ const amountI = _id("amount");
 const nameI = _id("name");
 const extraI = _id("extra");
 const groupI = _id("group");
+const newcontainer = _id("new");
+
+const openBtn = _id("openBtn");
+
+openBtn.onclick = () =>{
+	newcontainer.classList.toggle("hidden")
+	openBtn.classList.toggle("open")
+}
 
 addBtn.onclick = () => {
+	newcontainer.classList.toggle("hidden")
+	openBtn.classList.toggle("open")
+
 	const obj = newItem(nameI.value, extraI.value, Number(amountI.value));
 	let a = false;
 	for (const group of dataList) {

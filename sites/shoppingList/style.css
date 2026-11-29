@@ -179,25 +179,135 @@ span{
     
 }
 
-input{
+
+
+
+
+
+
+#new{
+    box-sizing: border-box;
+    border: var(--color3) solid 3px;
+    background-color: var(--color2);
+    width: 25rem;
+    height: 33rem;
+    border-radius: 2rem;
+    position: fixed;
+
+    left: calc(50% - 25rem/2 );
+    top: calc(50% - 33rem/2 );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+
+    transition: .4s;
+
+}
+.inputs{
+    padding: 2rem;
+
+}
+.inputs input{
+    width: 100%;
     background-color: var(--color0);
-    max-width: 6rem;
+    box-sizing: border-box;
     padding: .5rem;
-    min-width: 0px;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+#new h1{
+    font-size: 3rem;
+    text-decoration: underline;
+    color: var(--groupColor);
+    background-color: var(--color3);
+    width: 100%;
+    margin: 0px;
+    padding: 1rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#closeBtn{
+    width: 3rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    position: absolute;
+    right: 1rem;
+
+    background: transparent;
+    cursor: pointer;
+
+}
+
+#openBtn{
+    width: 3rem;
+    height: 3rem;
+    border-radius: 100%;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    font-size: 3rem;
+    rotate: 0deg;
+    transition: .4s;
+
+    border: none;
+    
+
 }
 
 
-#group{
-    border-radius: 3rem 0px 0px 3rem;
-}
-#addBtn{
-    border-radius: 0px 3rem 3rem 0px;
+.inputs button{
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    width: 100%;
+    border-radius: 3rem;
+    height: 3rem;
 
 }
 
+.hidden{
+    top: 100% !important;
+
+}
+
+.open{
+    rotate: 45deg !important;
+}
 
 @media screen and (orientation: portrait){
     .group{
         width: 100%;
+    }
+
+    #new{
+        border-radius: 0px;
+        background-color: var(--color2);
+        width: 100%;
+        
+        position: fixed;
+        top: 3rem;
+        left: 0;
+        border: none;
+        transition: .6s;
+        border-bottom: 3px solid var(--color3);
+        
+        border-radius: 0rem 0rem 2rem 2rem;
+
+    }
+    .hidden{
+        top: 100% !important;
+    }
+
+    #openBtn{
+        transition: .6s;
     }
 }
