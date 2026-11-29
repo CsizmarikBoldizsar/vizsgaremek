@@ -82,6 +82,12 @@ function _fromObj(obj) {
 	const element = document.createElement(obj._name);
 	for (const key in obj) {
 		if (key[0] == "_") continue
+
+		if (key[0] == _styleIndicator){
+			eval(`element.style.${key.slice(1,key.length)} = ${obj[key]}`)
+			continue
+		}
+
 		element[key] = obj[key]
 	}
 
@@ -129,6 +135,7 @@ const _propertyKeySeperator = ":"
 const _textNodeIndicator = `"`
 const _eventIndicator = "#"
 const _parameterIndicator = "?"
+const _styleIndicator = "*"
 /* Creates objects from string: 
 _parse(`
 

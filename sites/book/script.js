@@ -11,7 +11,7 @@ let params = {}
 
 const obj = _parse(`
 
-	div />
+	div / *backgroundColor:"blue" />
 
 		button / id : submitBtn / #click : ()=>{console.log(++this._counter)} / _counter:0 / class: idk />
 			"Click to Submit!/>
@@ -21,6 +21,8 @@ const obj = _parse(`
 	</
 
 `,params)
+
+	//obj.style.backgroundColor = "blue"
 
 _add(root,obj)	
 
