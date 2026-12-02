@@ -142,7 +142,7 @@ img{
     }
     #family{
         height:  fit-content;
-        width: 90%;
+        width: calc(100% - 1rem);
         align-items: center;
 
     }
