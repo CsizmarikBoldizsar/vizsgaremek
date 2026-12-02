@@ -1,26 +1,3 @@
-function indexOf(array, element) {
-	let _counter = 0;
-	for (const e of array) {
-		if (e == element)
-			return _counter;
-		_counter++;
-	}
-	return -1;
-}
-
-function NEW(type, params) {
-	const element = document.createElement(type);
-	element.id = params?.id ?? "";
-	element.classList = params?.class ?? "";
-	if (params?.text != undefined)
-		element.appendChild(TEXT(params.text));
-	return element;
-}
-
-function TEXT(string) {
-	return document.createTextNode(string);
-}
-
 
 let dataList;
 function Save() {
