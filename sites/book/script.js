@@ -1,29 +1,44 @@
+for (let i = 0; i < 5; i++) {
+
+	
+	let card = _parse(`
+		
+		div /class:recipeCard />
+                div /class:container />
+                div /class:horizontal />
+                    a /class:thumbnail /href:"#" />
+                
+                    </
+                    div /class:stats />
+                        a /class:profile /href:"#" />
+                            div /class:image />
+                            </
+                
+                            div /class:name />
+                                "Kuko Rica />
+                            </
+                        </
+                        div /class:saves />
+							
+                            div /class:save saved /> </
+
+                            div /class:count /> "100/> </
+                        </
+                    </
+                </
+                div /class:info />
+                    div /class:title />
+                        "HGBFW AJH OHJUI/>
+                    </
+                    "ghweger rgeg ejrg erg erkg ouierhuguherigeri gerg huiergui eriu g/>
+                </
+            </
+        </
+		
+		
+		
+		`)
 
 
-
-const nums = [{num:1},{num:2},{num:3},{num:4},{num:5}]
-
-
-
-
-
-let params = {}
-
-const obj = _parse(`
-
-	div / *backgroundColor:"blue" / class:hello />
-
-		button / id : submitBtn / #click : ()=>{console.log(++this._counter)} / _counter:0 / class: idk />
-			"Click to Submit!/>
-		</
-
-		${nums.map(x=>{ params[x.num] = x; return `p/ ?_object:${x.num} / #click :()=>{console.log(this._object)} /> "${x.num}/> </`}).join("")}
-	</
-
-`,params)
-
-	//obj.style.backgroundColor = "blue"
-
-_add(root,obj)	
-
-console.log(obj);
+		_id("root").appendChild(card)
+}

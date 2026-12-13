@@ -6,7 +6,7 @@
     --color0: #fbf5ef;
     --color1: #ffffff;
     --color2: gainsboro;
-    --color3: #db0050ff;
+    --color3: #4d8061;
 
     --deleteColor: #ed233d;
     
@@ -202,7 +202,8 @@ span{
     align-items: center;
     overflow: hidden;
     text-align: center;
-
+    box-shadow: #4d8061 0px 8px 0px;
+    border-bottom: none;
     transition: .4s;
 
 }

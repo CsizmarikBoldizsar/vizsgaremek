@@ -1,0 +1,170 @@
+*{
+	image-rendering: crisp-edges;
+	background-position: center;
+
+	--cardWidth: 30rem;
+	--cardHeight: 20rem;
+	--thumbnailHeight: 13rem;
+	--thumbnailWidth: 22rem;
+	--transition: .3s;
+
+	--color: aliceblue;
+	--shadow: cadetblue;
+}
+
+
+.recipeCard{
+	padding: .5rem;
+	height: var(--cardHeight);
+	width: var(--cardWidth);
+	box-sizing: border-box;
+}
+
+.container{
+
+
+	border-radius: 1rem;
+	box-shadow: var(--shadow) 0px 8px 0px 0px;
+
+	width: 100%;
+	height: 100%;
+
+	background-color: var(--color);
+
+	overflow: hidden;
+}
+
+.horizontal{
+	display: flex;
+	flex-direction: row;
+	justify-content: start;
+	
+	width: 100%;
+	height: 100%;
+
+	transition-duration: var(--transition);
+}
+
+.thumbnail{
+	transition-duration: var(--transition);
+
+	background-image: url(placeholder.png);
+	background-repeat: repeat;
+	background-size: 4rem;
+
+	width: 100%;
+	height: 100%;
+
+}
+
+.stats{
+	background-color: var(--color);
+	height: var(--thumbnailHeight);
+	overflow: hidden;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-evenly;
+
+	width: 0%;
+
+	transition-duration: var(--transition);
+}
+
+.recipeCard:hover .horizontal{
+	height: var(--thumbnailHeight);
+
+}
+.recipeCard:hover .stats{
+	width: calc(var(--cardWidth) - var(--thumbnailWidth));
+}
+.recipeCard:hover .thumbnail{
+	height: var(--thumbnailHeight);
+	width: var(--thumbnailWidth);
+	border-radius: 0px 0px 1rem 0px;
+
+}
+
+.info{
+	width: 100%;
+	padding: 1rem;
+}
+
+.save{
+	cursor: pointer;
+	width: 1.8rem;
+	aspect-ratio: 2/3;
+	background-image: url(save.svg);
+	background-position: center;
+	background-size: contain;
+	background-repeat: no-repeat;
+
+}
+
+body{
+	background-color: white;
+}
+
+
+.image{
+	background-image: url(placeholder.png);
+	background-repeat: repeat;	
+	background-size: 4rem;
+}
+
+
+.saved{
+	filter: brightness(0) saturate(100%) invert(43%) sepia(26%) saturate(512%) hue-rotate(91deg) brightness(98%) contrast(93%);
+}
+
+.saves{
+
+
+}
+.count{
+	text-align: center;
+
+}
+
+.info .title{
+	text-decoration: underline;
+	font-weight: bold;
+	font-size: calc(1em + 1px);
+}
+
+
+.profile{
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	text-decoration: none;
+	color: black;
+}
+
+.profile .image{
+	border-radius: 100%;
+	width: 5rem;
+	height: 5rem;
+}
+.name{
+	display: flex;
+	justify-content: center;
+	font-size: 1.3rem;
+
+	inline-size: 20rem;
+}
+
+
+body{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#root{
+	min-width: var(--cardWidth);
+	width: calc( 100% - mod(100%,var(--cardWidth) ) );
+	display: flex;
+	flex-wrap: wrap;
+}

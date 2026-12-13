@@ -1,121 +1,169 @@
 *{
-    font-family: arial;
-    user-select: none;
+	image-rendering: crisp-edges;
+	background-position: center;
+
+	--cardWidth: 30rem;
+	--cardHeight: 20rem;
+	--thumbnailHeight: 13rem;
+	--thumbnailWidth: 22rem;
+	--transition: .3s;
+
+	--color: aliceblue;
+	--shadow: cadetblue;
 }
 
-nav{
-    background-color: #db0050ff;
-    width: 100%;
-    height: 3rem;
+
+.recipeCard{
+	padding: .5rem;
+	height: var(--cardHeight);
+	width: var(--cardWidth);
+	box-sizing: border-box;
 }
 
-.result{
-
-    
-    margin: 1rem;
-    width: 20rem;
-    
-    
-    cursor: pointer;
+.container{
 
 
-    box-sizing: border-box;
+	border-radius: 1rem;
+	box-shadow: var(--shadow) 0px 8px 0px 0px;
 
-    aspect-ratio: 16/10;
+	width: 100%;
+	height: 100%;
 
-    border-radius: 1rem;
+	background-color: var(--color);
 
-    border: 1px #db0050ff solid;
-    
-    background-image: url(https://rupanerkonyha.hu/wp-content/uploads/2017/10/DSC_0426k.jpg);
+	overflow: hidden;
+}
+
+.horizontal{
+	display: flex;
+	flex-direction: row;
+	justify-content: start;
+	
+	width: 100%;
+	height: 100%;
+
+	transition-duration: var(--transition);
+}
+
+.thumbnail{
+	transition-duration: var(--transition);
+
+	background-image: url(placeholder.png);
     background-size: cover;
-    background-position: center;
-    
 
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    align-items: center;
-
-}
-img{
-    width: 100%;
-}
-
-
-.nameBox{
-    border-radius: 1.12rem 1.12rem 0px 0px;
-    
-    box-sizing: border-box;
-    overflow: hidden;
-    background-color: #db0050ff;
-    width: 100%;
-    height: min-content;
-
-
-
-    display: flex;
-    flex-direction: column;
-    transform:translateY(calc(100% - 1.2rem));
-
-    align-items: center;
-
-    transition: 0.2s;
+	width: 100%;
+	height: 100%;
 
 }
 
-.title{
-    font-weight:bold;
-    text-decoration: underline;
+.stats{
+	background-color: var(--color);
+	height: var(--thumbnailHeight);
+	overflow: hidden;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-evenly;
+
+	width: 0%;
+
+	transition-duration: var(--transition);
 }
 
-.desc{
-    padding: .5rem;
-    
+.recipeCard:hover .horizontal{
+	height: var(--thumbnailHeight);
+
+}
+.recipeCard:hover .stats{
+	width: calc(var(--cardWidth) - var(--thumbnailWidth));
+}
+.recipeCard:hover .thumbnail{
+	height: var(--thumbnailHeight);
+	width: var(--thumbnailWidth);
+	border-radius: 0px 0px 1rem 0px;
+
 }
 
-.result:hover .nameBox{
-    
-    transform:translateY(0%);
+.info{
+	width: 100%;
+	padding: 1rem;
 }
 
-#base{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-wrap:wrap;
-    justify-content: space-evenly;
+.save{
+	cursor: pointer;
+	width: 1.8rem;
+	aspect-ratio: 2/3;
+	background-image: url(save.svg);
+	background-position: center;
+	background-size: contain;
+	background-repeat: no-repeat;
+
 }
 
 body{
-    display: flex;
-    align-items: center;
-    margin: 0px;
-    flex-direction: column;
+	background-color: white;
 }
 
-@media screen and (orientation: portrait) {
-    .result{
-        width: 100%;
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: left;
-        aspect-ratio:unset;
-        height: 8rem;
-        
-        max-width: none;
-        
-        flex-direction: row;
-    }
-    .nameBox{
-        transform: none;
-        height: 100%;
-        width: calc(100% - 7rem);
-        border-radius: 1.12rem 0px 0px 1.12rem;
-        padding: 1rem;
 
-        transition: none;
-    }
+.image{
+	background-image: url(placeholder.png);
+	background-repeat: repeat;	
+	background-size: 4rem;
+}
+
+
+.saved{
+	filter: brightness(0) saturate(100%) invert(43%) sepia(26%) saturate(512%) hue-rotate(91deg) brightness(98%) contrast(93%);
+}
+
+.saves{
+
+
+}
+.count{
+	text-align: center;
+
+}
+
+.info .title{
+	text-decoration: underline;
+	font-weight: bold;
+	font-size: calc(1em + 3px);
+}
+
+
+.profile{
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	text-decoration: none;
+	color: black;
+}
+
+.profile .image{
+	border-radius: 100%;
+	width: 5rem;
+	height: 5rem;
+}
+.name{
+	display: flex;
+	justify-content: center;
+	font-size: 1.3rem;
+
+	inline-size: 20rem;
+}
+
+
+body{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#root{
+	min-width: var(--cardWidth);
+	width: calc( 100% - mod(100%,var(--cardWidth) ) );
+	display: flex;
+	flex-wrap: wrap;
 }
