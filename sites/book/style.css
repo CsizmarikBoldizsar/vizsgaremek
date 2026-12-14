@@ -2,169 +2,122 @@
 	image-rendering: crisp-edges;
 	background-position: center;
 
-	--cardWidth: 30rem;
-	--cardHeight: 20rem;
-	--thumbnailHeight: 13rem;
-	--thumbnailWidth: 22rem;
+
+	--thumbnailHeight: 20rem;
+	--thumbnailWidth: 30rem;
 	--transition: .3s;
 
 	--color: aliceblue;
 	--shadow: cadetblue;
+
+	--altHeight: calc(var(--thumbnailHeight) / 2);
+	--altWidth: calc(var(--thumbnailWidth) / 2);
 }
 
 
-.recipeCard{
-	padding: .5rem;
-	height: var(--cardHeight);
-	width: var(--cardWidth);
-	box-sizing: border-box;
-}
-
-.container{
-
-
-	border-radius: 1rem;
-	box-shadow: var(--shadow) 0px 8px 0px 0px;
-
-	width: 100%;
-	height: 100%;
-
-	background-color: var(--color);
-
-	overflow: hidden;
-}
-
-.horizontal{
-	display: flex;
-	flex-direction: row;
-	justify-content: start;
-	
-	width: 100%;
-	height: 100%;
-
-	transition-duration: var(--transition);
-}
-
-.thumbnail{
-	transition-duration: var(--transition);
-
-	background-image: url(placeholder.png);
-	background-repeat: repeat;
-	background-size: 4rem;
-
-	width: 100%;
-	height: 100%;
-
-}
-
-.stats{
-	background-color: var(--color);
-	height: var(--thumbnailHeight);
-	overflow: hidden;
-
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: space-evenly;
-
-	width: 0%;
-
-	transition-duration: var(--transition);
-}
-
-.recipeCard:hover .horizontal{
-	height: var(--thumbnailHeight);
-
-}
-.recipeCard:hover .stats{
-	width: calc(var(--cardWidth) - var(--thumbnailWidth));
-}
-.recipeCard:hover .thumbnail{
-	height: var(--thumbnailHeight);
-	width: var(--thumbnailWidth);
-	border-radius: 0px 0px 1rem 0px;
-
-}
-
-.info{
-	width: 100%;
+.images{
 	padding: 1rem;
+	display: flex;
+
+	background-color: red;
 }
 
-.save{
-	cursor: pointer;
-	width: 1.8rem;
-	aspect-ratio: 2/3;
-	background-image: url(save.svg);
-	background-position: center;
-	background-size: contain;
-	background-repeat: no-repeat;
-
-}
-
-body{
-	background-color: white;
-}
 
 
 .image{
 	background-image: url(placeholder.png);
-	background-repeat: repeat;	
-	background-size: 4rem;
+	background-size: 20%;
+	height: 100%;
+	width: 100%;
+
+	border-radius: 1rem;
 }
 
+.thumbnail{
+	width: 50%;
 
-.saved{
-	filter: brightness(0) saturate(100%) invert(43%) sepia(26%) saturate(512%) hue-rotate(91deg) brightness(98%) contrast(93%);
-}
-
-.saves{
-
-
-}
-.count{
-	text-align: center;
-
-}
-
-.info .title{
-	text-decoration: underline;
-	font-weight: bold;
-	font-size: calc(1em + 1px);
-}
-
-
-.profile{
 	display: flex;
+	justify-content: end;
+
+	margin: 1rem;
+}
+
+.thumbnail .image{
+	width: var(--thumbnailWidth);
+	height: var(--thumbnailHeight);
+	min-width: var(--thumbnailWidth);
+
+
+}
+
+.others{
+
+	background-color: rgb(0, 255, 0);
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	grid-auto-flow: column;
+
 	align-items: center;
-	flex-direction: column;
-	text-decoration: none;
-	color: black;
+
+	column-gap: 1rem;
+	row-gap: 1rem;
+
+	padding: 1rem;
 }
 
-.profile .image{
-	border-radius: 100%;
-	width: 5rem;
-	height: 5rem;
-}
-.name{
-	display: flex;
-	justify-content: center;
-	font-size: 1.3rem;
+.other{
+	cursor: grab;
 
-	inline-size: 20rem;
+	width: var(--altWidth);
+	height: 100%;
+
 }
 
+.overlay.visible{
+	background-color: aliceblue;
+	opacity: 50%;
+	width: 100%;
+	height: 100%;
+}
+
+.title{
+	background-color: blue;
+	font-size: 3rem;
+	text-align: center;
+}
 
 body{
+	margin: 0px;
 	display: flex;
-	flex-direction: column;
-	align-items: center;
 }
 
-#root{
-	min-width: var(--cardWidth);
-	width: calc( 100% - mod(100%,var(--cardWidth) ) );
+.root{
+	width: 100%;
+}
+
+nav{
+	height: 3rem;
 	display: flex;
-	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	background-color: yellow;
+}
+
+nav.common{
+	height: 100vh;
+	width: 10rem;
+	background-color: orange;
+	display: flex;
+	flex-direction: column;
+
+	justify-content: start;
+}
+
+nav div{
+	height: 3rem;
+	border: 1px black dotted;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
 }
