@@ -1,0 +1,45 @@
+https://www.drawdb.app
+
+Table user [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255) [ not null ]
+	email varchar(255) [ not null, unique ]
+}
+
+Table recipe [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	uploader_id integer [ not null ]
+	food_id integer [ not null ]
+}
+
+Table food [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name integer
+}
+
+Table ingridient [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255)
+}
+
+Table ingridient_recipe [headercolor: #175e7a] {
+	recipe_id integer [ pk, not null ]
+	ingridient_id integer [ pk, not null ]
+	amount varchar(255)
+}
+
+Ref fk_recipe_uploader_id_user {
+	recipe.uploader_id > user.id [ delete: no action, update: no action ]
+}
+
+Ref fk_food_id_recipe {
+	food.id < recipe.food_id [ delete: no action, update: no action ]
+}
+
+Ref fk_recipe_id_ingridient_recipe {
+	recipe.id < ingridient_recipe.recipe_id [ delete: no action, update: no action ]
+}
+
+Ref fk_ingridient_recipe_ingridient_id_ingridient {
+	ingridient_recipe.ingridient_id > ingridient.id [ delete: no action, update: no action ]
+}
