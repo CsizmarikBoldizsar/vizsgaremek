@@ -1,20 +1,9 @@
 https://www.drawdb.app
 
-Table user [headercolor: #175e7a] {
-	id integer [ pk, increment, not null ]
-	name varchar(255) [ not null ]
-	email varchar(255) [ not null, unique ]
-}
-
-Table recipe [headercolor: #175e7a] {
-	id integer [ pk, increment, not null ]
-	uploader_id integer [ not null ]
-	food_id integer [ not null ]
-}
-
-Table food [headercolor: #175e7a] {
-	id integer [ pk, increment, not null ]
-	name integer
+Table ingridient_step [headercolor: #175e7a] {
+	step_id integer [ pk, not null ]
+	ingridient_id integer [ pk, not null ]
+	amount varchar(255)
 }
 
 Table ingridient [headercolor: #175e7a] {
@@ -22,10 +11,94 @@ Table ingridient [headercolor: #175e7a] {
 	name varchar(255)
 }
 
-Table ingridient_recipe [headercolor: #175e7a] {
-	recipe_id integer [ pk, not null ]
+Table food [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name integer
+}
+
+Table recipe [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255) [ not null ]
+	uploader_id integer [ not null ]
+	food_id integer [ not null ]
+	calories integer
+	time integer
+	date datetime
+	images integer
+}
+
+Table user [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255)
+	email varchar(255) [ unique ]
+	icon integer
+	date datetime
+	family_id integer
+}
+
+Table step [headercolor: #175e7a] {
+	"step, recipe_id" integer [ pk, not null ]
+	step integer [ not null ]
+	recipe_id integer [ not null ]
+	instruction varchar(255)
+	timer integer
+}
+
+Table save [headercolor: #175e7a] {
+	"user_id, recipe_id" integer [ pk, not null ]
+	user_id integer [ not null ]
+	recipe_id integer [ not null ]
+	date datetime
+}
+
+Table friend [headercolor: #175e7a] {
+	"friend_a, friend_b" integer [ pk, not null ]
+	friend_a integer [ not null ]
+	friend_b integer [ not null ]
+	date datetime
+}
+
+Table image [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	data blob
+}
+
+Table allergen [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	name varchar(255)
+}
+
+Table ingridient_allergen [headercolor: #175e7a] {
 	ingridient_id integer [ pk, not null ]
-	amount varchar(255)
+	allergen_id integer [ pk, not null ]
+}
+
+Table list [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	owner_id integer [ not null ]
+	family_id integer [ not null ]
+}
+
+Table group [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	list_id integer [ not null ]
+	name varchar(255)
+}
+
+Table item [headercolor: #175e7a] {
+	id integer [ pk, increment, not null ]
+	group_id integer [ not null ]
+	name varchar(255)
+	amount tinyint
+	extra varchar(255)
+	bought boolean
+}
+
+Table images [headercolor: #175e7a] {
+	"id, image_id" integer [ pk, not null ]
+	id integer [ increment, not null ]
+	image_id integer [ not null ]
+	type varchar(255)
 }
 
 Ref fk_recipe_uploader_id_user {
@@ -36,10 +109,66 @@ Ref fk_food_id_recipe {
 	food.id < recipe.food_id [ delete: no action, update: no action ]
 }
 
-Ref fk_recipe_id_ingridient_recipe {
-	recipe.id < ingridient_recipe.recipe_id [ delete: no action, update: no action ]
+Ref fk_ingridient_recipe_ingridient_id_ingridient {
+	ingridient_step.ingridient_id > ingridient.id [ delete: no action, update: no action ]
 }
 
-Ref fk_ingridient_recipe_ingridient_id_ingridient {
-	ingridient_recipe.ingridient_id > ingridient.id [ delete: no action, update: no action ]
+Ref fk_step_recipe_id_recipe {
+	step.recipe_id > recipe.id [ delete: no action, update: no action ]
+}
+
+Ref fk_recipe_id_save {
+	recipe.id < save.recipe_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_id_save {
+	user.id < save.user_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_id_friend_a {
+	user.id < friend.friend_a [ delete: no action, update: no action ]
+}
+
+Ref fk_user_id_friend_b {
+	user.id < friend.friend_b [ delete: no action, update: no action ]
+}
+
+Ref "fk_step_step, recipe_id_ingridient_recipe" {
+	step."step, recipe_id" < ingridient_step.step_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_icon_image {
+	user.icon > image.id [ delete: no action, update: no action ]
+}
+
+Ref fk_ingridient_id_ingridient_allergen {
+	ingridient.id < ingridient_allergen.ingridient_id [ delete: no action, update: no action ]
+}
+
+Ref fk_ingridient_allergen_allergen_id_allergen {
+	ingridient_allergen.allergen_id > allergen.id [ delete: no action, update: no action ]
+}
+
+Ref fk_group_list_id_list {
+	group.list_id > list.id [ delete: no action, update: no action ]
+}
+
+Ref fk_group_id_item {
+	group.id < item.group_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_family_id_list {
+	user.family_id > list.family_id [ delete: no action, update: no action ]
+}
+
+Ref fk_user_id_list {
+	user.id - list.owner_id [ delete: no action, update: no action ]
+}
+
+Ref fk_images_image_id_image {
+	images.image_id > image.id [ delete: no action, update: no action ]
+}
+
+Ref fk_recipe_images_images {
+	recipe.images - images.id [ delete: no action, update: no action ]
 }
